@@ -11,7 +11,7 @@
 
 Kerberoasting abuses a normal feature of Active Directory: any authenticated domain user can request a Kerberos service ticket (TGS) for any account that has a Service Principal Name (SPN). That ticket is encrypted with the service account's password hash, so an attacker can request it, take it offline, and brute-force the password — no elevated access required.
 
-In this lab I made a service account Kerberoastable, requested its ticket from a low-privileged session, cracked the password offline in seconds, then built a detection that fires on the exact signature the attack leaves on the domain controller.
+In this lab I made a service account Kerberoastable, requested its ticket from a low-privileged session, cracked the password offline in seconds, then built a detection that fires on the exact signature the attack leaves on the domain controller. I created this lab from the knowledge I received from the PJPT training from TCM Security and decided to expand on that knowledge with my security defense skills.
 
 **Result:** full compromise of the `bbrown` service account, followed by a working high-fidelity detection.
 
@@ -141,4 +141,4 @@ sum(count_over_time(
 - Kerberoasting needs **no special privileges** — any domain user can request the ticket. The weak link is the service account password, not the attacker's access level.
 - **Encryption type is everything.** RC4 (0x17) is crackable offline; forcing AES removes the easy path and makes any remaining RC4 request a clean detection signal.
 - Defenders should think in **requester-to-service pairs**: who asked for which service ticket, with what encryption, from where. That framing turned one noisy event ID into a precise detection.
-- The quickest real-world win is **gMSA** for service accounts — it removes the crackable-password problem entirely.
+- The quickest real-world win is **gMSA** for service accounts. It removes the crackable-password problem entirely.
