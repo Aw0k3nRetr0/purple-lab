@@ -1,6 +1,6 @@
 # Active Directory Purple-Team Lab
 
-A hands-on home lab where I run real Active Directory attacks, hunt them in the logs, build the detections, and prove the fixes. Each lab is documented end to end — attack, detection, and remediation — from both the attacker's and the defender's side.
+A hands-on home lab where I run real Active Directory attacks, hunt them in the logs, build the detections, and prove the fixes. Each lab is documented end to end attack, detection, and remediation, from both the attacker's and the defender's side.
 
 After a decade on the defensive side of security, I'm building these labs in public as I move towards purple-team and detection-engineering work. Learning the attack makes the detection sharper.
 
